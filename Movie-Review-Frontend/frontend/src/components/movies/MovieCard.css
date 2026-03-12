@@ -1,0 +1,293 @@
+/* Movie Card  */
+.movie-card {
+  min-width: 200px;
+  max-width: 200px;
+  width: 200px;
+  flex-shrink: 0; /* Prevents card from shrinking in flex container */
+  
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(26, 26, 26, 0.95);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.movie-card:hover {
+  transform: scale(1.05) translateY(-8px);
+  box-shadow: 0 12px 32px rgba(255, 107, 53, 0.4), 0 8px 24px rgba(0, 0, 0, 0.6);
+  border-color: rgba(255, 107, 53, 0.5);
+  z-index: 10;
+}
+
+/* Movie Poster */
+.movie-poster {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+.movie-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.movie-card:hover .movie-poster img {
+  transform: scale(1.1);
+}
+
+/* Placeholder for missing images */
+.movie-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 48px;
+}
+
+.movie-icon {
+  font-size: 64px;
+  opacity: 0.8;
+}
+
+/* Overlay on hover */
+.movie-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.7) 60%, transparent 100%);
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.movie-card:hover .movie-overlay {
+  opacity: 1;
+}
+
+/* Movie Title */
+.movie-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.3;
+}
+
+/* Meta info (year, director) */
+.movie-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  color: #bbb;
+  flex-wrap: wrap;
+}
+
+.movie-meta span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rating section */
+.movie-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stars {
+  color: #fbbf24;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.reviews {
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+/* Description */
+.movie-description {
+  font-size: 0.85rem;
+  color: #d1d5db;
+  line-height: 1.4;
+  margin: 0 0 10px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Genre tags */
+.movie-genres {
+  display: flex;
+  gap: 4px;
+  padding: 0;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.genre-tag {
+  padding: 3px 10px;
+  background: rgba(255, 107, 53, 0.2);
+  border-radius: 12px;
+  font-size: 0.7rem;
+  color: #ffa366;
+  border: 1px solid rgba(255, 107, 53, 0.3);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Card info section (when not using overlay) */
+.movie-card-content {
+  padding: 12px;
+  background: rgba(17, 24, 39, 0.9);
+}
+
+.movie-card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.movie-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.movie-card-meta .year {
+  display: inline-block;
+}
+
+.movie-card-meta .director {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100px;
+}
+
+.movie-card-description {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.movie-card-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.movie-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.rating-value {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.review-count {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.no-rating {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 640px) {
+  .movie-card {
+    min-width: 210px;
+    max-width: 210px;
+    width: 210px;
+  }
+  
+  .movie-poster {
+    height: 290px;
+  }
+}
+
+@media (min-width: 768px) {
+  .movie-card {
+    min-width: 220px;
+    max-width: 220px;
+    width: 220px;
+  }
+  
+  .movie-poster {
+    height: 300px;
+  }
+  
+  .movie-title {
+    font-size: 1.15rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .movie-card {
+    min-width: 240px;
+    max-width: 240px;
+    width: 240px;
+  }
+  
+  .movie-poster {
+    height: 320px;
+  }
+  
+  .movie-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .movie-card {
+    min-width: 260px;
+    max-width: 260px;
+    width: 260px;
+  }
+  
+  .movie-poster {
+    height: 340px;
+  }
+}

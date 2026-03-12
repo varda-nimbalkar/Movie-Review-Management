@@ -1,0 +1,119 @@
+d:/Movie-Review-Backend
+│   BACKEND_GIT_BRANCH_GUIDE.md
+│   BACKEND_README.md
+│   BACKEND_SETUP_GIT.md
+│   COLLABORATION_GUIDE.md
+│   CONTRIBUTING.md
+│   DOCUMENTATION_INDEX.md
+│   FOLDER_STRUCTURE.md
+│   FRONTEND_INTERCEPTOR_IMPROVED.md
+│   IMPLEMENTATION_SUMMARY.md
+│   JWT_AUTH_GUIDE.md
+│   P1_PROGRESS.md
+│   QUICK_START_PERSON1.md
+│   README.md
+│   REFRESH_TOKEN_GUIDE.md
+│   REFRESH_TOKEN_IMPLEMENTATION.md
+│   requirements.txt
+│   RESTRUCTURING_SUMMARY.md
+│   SECURITY.md
+│   STRUCTURE_COMPARISON.md
+│   test_mongodb_connection.py
+│   .env.example
+│   .gitignore
+└── backend
+    │   .gitkeep
+    │   .env.example
+    │   GIT_BRANCH_GUIDE.md
+    │   README.md
+    │   SETUP_GIT.md
+    │   check_images.py
+    │   check_missing_images.py
+    │   fix_ironman_image.py
+    │   fix_movie_images.py
+    │   hash_password.py
+    │   requirements.txt
+    │   setup_database.py
+    │   test_forgot_password.py
+    │   test_jwt_auth.py
+    ├── .postman
+    │       config.json
+    ├── postman
+    │   ├── collections
+    │   │       Movie Review Backend API.postman_collection.json
+    │   │       New Collection.postman_collection.json
+    │   └── globals
+    │           workspace.postman_globals.json
+    ├── static
+    │   └── movies
+    │           02be759a-df52-43ac-a1c9-5a64c807d0c5.jpg
+    │           0ae355d9-8ad0-42dc-b0cd-10a672b13903_Guardians of the Galaxy (2014).jpg
+    │           1123974f-b301-40db-872b-6632cca29b9d_The Avengers (2012).jpg
+    │           2d5093b4-8e61-491d-ac80-69881d3001a2_Black Panther (2018).jpg
+    │           3cc38524-9395-471b-b976-26c4c0d71dcc_Avengers Infinity War.jpg
+    │           6f1f74b6-8129-4d44-bb20-d0c8a03816a7_fantastic4.jpg
+    │           824e9a2a-663b-4a2a-9c44-5427eab87ab9_Spider-Man No Way Home.jpg
+    │           89802437-978e-4592-ae83-980ed392c1ac_Captain America (2014).jpg
+    │           b49d17eb-2d45-4f1a-ac84-4e7fbc53c8f5_Ironman 2008.jpg
+    │           bfa6e7fd-b0ba-4a17-9891-a7625754752b_Avengers Endgame (2019).jpg
+    │           e832c7ff-b4be-490e-8c88-b317c8b3efc5_Thor Ragnarok (2017).jpg
+    └── app
+        │   __init__.py
+        │   main.py
+        ├── api
+        │   │   __init__.py
+        │   ├── auth
+        │   │       __init__.py
+        │   │       auth_router.py
+        │   │       auth_service.py
+        │   ├── movies
+        │   │       __init__.py
+        │   │       movie_controller.py
+        │   │       movie_router.py
+        │   │       movie_service.py
+        │   ├── reviews
+        │   │       __init__.py
+        │   │       review_router.py
+        │   └── users
+        │           __init__.py
+        ├── config
+        │       __init__.py
+        │       database.py
+        │       settings.py
+        ├── database
+        │   │   __init__.py
+        │   │   connection.py
+        │   ├── models
+        │   │       __init__.py
+        │   │       movie_model.py
+        │   │       review_model.py
+        │   │       user_model.py
+        │   └── repositories
+        │           __init__.py
+        │           movie_repository.py
+        │           review_repository.py
+        │           user_repository.py
+        ├── exceptions
+        │       __init__.py
+        ├── middleware
+        │       __init__.py
+        │       jwt_middleware.py
+        ├── models
+        │       __init__.py
+        ├── repositories
+        │       __init__.py
+        ├── schemas
+        │       __init__.py
+        │       movie_schema.py
+        │       review_schema.py
+        │       user_schema.py
+        ├── scripts
+        │       create_admin.py
+        ├── services
+        │       __init__.py
+        └── utils
+                __init__.py
+                email_utils.py
+                file_utils.py
+                jwt_utils.py
+                password_utils.py

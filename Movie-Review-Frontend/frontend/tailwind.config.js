@@ -1,0 +1,113 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          DEFAULT: '#FF6B35',
+          50: '#FFF5F2',
+          100: '#FFE8E0',
+          200: '#FFD1C2',
+          300: '#FFBA9E',
+          400: '#FF9266',
+          500: '#FF6B35',
+          600: '#F54D1A',
+          700: '#D63A0F',
+          800: '#B02D0C',
+          900: '#8B2309',
+        },
+        gold: {
+          DEFAULT: '#FFD700',
+          50: '#FFFEF0',
+          100: '#FFFBCC',
+          200: '#FFF799',
+          300: '#FFF066',
+          400: '#FFE433',
+          500: '#FFD700',
+          600: '#CCAC00',
+          700: '#998100',
+          800: '#665600',
+          900: '#332B00',
+        },
+        dark: {
+          DEFAULT: '#0F0F0F',
+          50: '#3A3A3A',
+          100: '#2E2E2E',
+          200: '#242424',
+          300: '#1A1A1A',
+          400: '#141414',
+          500: '#0F0F0F',
+          600: '#0A0A0A',
+          700: '#050505',
+          800: '#000000',
+          900: '#000000',
+        },
+        gray: {
+          DEFAULT: '#1F1F1F',
+          50: '#F7F7F7',
+          100: '#E3E3E3',
+          200: '#C8C8C8',
+          300: '#A4A4A4',
+          400: '#818181',
+          500: '#666666',
+          600: '#515151',
+          700: '#434343',
+          800: '#2E2E2E',
+          850: '#1F1F1F',
+          900: '#141414',
+        },
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-cinema': 'linear-gradient(135deg, #0F0F0F 0%, #1A1A1A 50%, #0F0F0F 100%)',
+        'gradient-hero': 'linear-gradient(90deg, rgba(15,15,15,0.95) 0%, rgba(15,15,15,0.7) 50%, rgba(15,15,15,0.1) 100%)',
+        'gradient-card': 'linear-gradient(135deg, rgba(31,31,31,0.6) 0%, rgba(26,26,26,0.4) 100%)',
+        'gradient-orange': 'linear-gradient(135deg, #FF6B35 0%, #F54D1A 100%)',
+        'gradient-gold': 'linear-gradient(135deg, #FFD700 0%, #FFA500 100%)',
+      },
+      borderRadius: {
+        '4xl': '2rem',
+      },
+      boxShadow: {
+        'glass': '0 8px 32px 0 rgba(255, 107, 53, 0.1)',
+        'glass-lg': '0 12px 48px 0 rgba(255, 107, 53, 0.15)',
+        'glow': '0 0 20px rgba(255, 107, 53, 0.4)',
+        'glow-gold': '0 0 20px rgba(255, 215, 0, 0.4)',
+      },
+      backdropBlur: {
+        xs: '2px',
+      },
+      animation: {
+        'bounce-slow': 'bounce 2s infinite',
+        'pulse-slow': 'pulse 3s infinite',
+        'float': 'float 3s ease-in-out infinite',
+        'slide-in': 'slideIn 0.3s ease-out',
+        'fade-in': 'fadeIn 0.5s ease-out',
+        'scale-in': 'scaleIn 0.3s ease-out',
+      },
+      keyframes: {
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' },
+        },
+        slideIn: {
+          '0%': { transform: 'translateX(-100%)', opacity: '0' },
+          '100%': { transform: 'translateX(0)', opacity: '1' },
+        },
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
+        },
+        scaleIn: {
+          '0%': { transform: 'scale(0.9)', opacity: '0' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
+        },
+      },
+    },
+  },
+  plugins: [],
+}

@@ -1,0 +1,142 @@
+/* MovieDetailPage.css - Movie Detail Page Styling */
+
+/* Container */
+.movie-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Loading State */
+.movie-detail-loading {
+  text-align: center;
+}
+
+.movie-detail-loading-spinner {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  border: 0.5rem solid #e5e7eb;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.movie-detail-loading-text {
+  margin-top: 1rem;
+  color: #6b7280;
+}
+
+/* Error State */
+.movie-detail-error {
+  background-color: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+/* Movie Not Found */
+.movie-detail-not-found {
+  text-align: center;
+  color: #6b7280;
+}
+
+/* Movie Details Card */
+.movie-detail-card {
+  background-color: #ffffff;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.movie-detail-title {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.movie-detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: #4b5563;
+}
+
+.movie-detail-director,
+.movie-detail-year,
+.movie-detail-genre,
+.movie-detail-rating {
+  font-size: 1rem;
+}
+
+.movie-detail-label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.movie-detail-description {
+  margin-top: 1rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+/* Reviews Section */
+.movie-detail-reviews-section {
+  margin-top: 2rem;
+}
+
+.movie-detail-reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.movie-detail-reviews-title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  color: #3b82f6;  /* BLUE COLOR HERE! */
+  margin: 0;
+}
+
+.movie-detail-write-review-btn {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+}
+
+.movie-detail-write-review-btn:hover {
+  background: linear-gradient(to right, #1d4ed8, #1e40af);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(37, 99, 235, 0.4);
+}
+
+/* Review Form Container */
+.movie-detail-review-form {
+  margin-bottom: 2rem;
+}
+
+/* Reviews List Container */
+.movie-detail-reviews-list {
+  margin-top: 1.5rem;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

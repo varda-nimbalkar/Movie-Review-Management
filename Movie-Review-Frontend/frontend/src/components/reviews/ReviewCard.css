@@ -1,0 +1,136 @@
+/* ReviewCard.css */
+
+.review-card {
+  background-color: #ffffff !important;  /* Force white background */
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  transition: box-shadow 0.2s;
+}
+
+.review-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.review-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.review-card-user {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.review-card-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.review-card-username {
+  font-weight: 600;
+  color: #1f2937 !important;  /* Force dark text */
+  font-size: 1rem;
+  margin: 0;
+}
+
+.review-card-date {
+  color: #6b7280 !important;  /* Force gray text */
+  font-size: 0.875rem;
+  margin: 0.25rem 0 0 0;
+}
+
+.review-card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.review-card-edit-btn,
+.review-card-delete-btn {
+  padding: 0.5rem 0.75rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.review-card-edit-btn {
+  background-color: #dbeafe;
+  color: #1e40af !important;  /* Force blue text */
+}
+
+.review-card-edit-btn:hover {
+  background-color: #bfdbfe;
+}
+
+.review-card-delete-btn {
+  background-color: #fee2e2;
+  color: #b91c1c !important;  /* Force red text */
+}
+
+.review-card-delete-btn:hover {
+  background-color: #fecaca;
+}
+
+.review-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.review-card-rating-text {
+  color: #6b7280 !important;  /* Force gray text */
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.review-card-comment {
+  color: #374151 !important;  /* Force dark gray text */
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.review-card-comment-truncated {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.review-card-read-more {
+  background: none;
+  border: none;
+  color: #2563eb !important;  /* Force blue text */
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+  padding: 0;
+}
+
+.review-card-read-more:hover {
+  text-decoration: underline;
+}
+
+.review-card-edited {
+  color: #9ca3af !important;  /* Force light gray text */
+  font-size: 0.75rem;
+  font-style: italic;
+  margin-top: 1rem;
+  margin-bottom: 0;
+}

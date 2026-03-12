@@ -1,0 +1,472 @@
+{
+  "info": {
+    "_postman_id": "b268ed0b-85b4-4125-b448-61cd23e41331",
+    "name": "Movie Review Backend API",
+    "description": "API collection for the Movie Review Backend - FastAPI application with authentication, movies, and reviews endpoints.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Root - Welcome",
+      "id": "a0df3b65-13ed-4120-b9c6-0fce044fffd4",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Auth - Register",
+      "id": "5ed535cb-6fe7-4012-817e-ba7f8c359e9c",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"john_doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"SecurePass123!\",\n  \"full_name\": \"John Doe\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/register",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Auth - Login",
+      "id": "8ed74b06-451e-4d92-b3bc-25e172fa83d2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"SecurePass123!\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Auth - Get Current User",
+      "id": "d148533b-698a-4cf2-b8d5-cdeb1b6e9dde",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "me"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movies - Get All",
+      "id": "ee028f60-d60f-4120-b95f-62abe0b8317a",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/?page=1&limit=10&sort_by=created_at&sort_order=desc",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "movies",
+            ""
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Page number, starts from 1"
+            },
+            {
+              "key": "limit",
+              "value": "10",
+              "description": "Number of movies per page, max 100"
+            },
+            {
+              "key": "search",
+              "value": "",
+              "description": "Search keyword for title or description",
+              "disabled": true
+            },
+            {
+              "key": "genre",
+              "value": "",
+              "description": "Filter by genre (case-insensitive)",
+              "disabled": true
+            },
+            {
+              "key": "sort_by",
+              "value": "created_at",
+              "description": "Field to sort by"
+            },
+            {
+              "key": "sort_order",
+              "value": "desc",
+              "description": "desc for descending, asc for ascending"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movies - Get By ID",
+      "id": "8092c9f4-b059-441c-b091-a7cf60c50c6b",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/{{movieId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "movies",
+            "{{movieId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movies - Add (Admin)",
+      "id": "2bbe5743-1af4-4846-8c0c-808469520d6f",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Movie Title",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Movie description goes here",
+              "type": "text"
+            },
+            {
+              "key": "genre",
+              "value": "Action, Drama",
+              "type": "text"
+            },
+            {
+              "key": "release_year",
+              "value": "2024",
+              "type": "text"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [
+                ""
+              ]
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "movies",
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movies - Update (Admin)",
+      "id": "65c5eed4-924b-4520-aa2e-01f2cf610e83",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "title",
+              "value": "Updated Title",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "description",
+              "value": "Updated description",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "genre",
+              "value": "Comedy, Romance",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "release_year",
+              "value": "2025",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "director",
+              "value": "Director Name",
+              "type": "text",
+              "disabled": true
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [
+                ""
+              ],
+              "disabled": true
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/{{movieId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "movies",
+            "{{movieId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Movies - Delete (Admin)",
+      "id": "bc88f3d4-4bf0-42db-8bb1-4b319020741b",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/movies/{{movieId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "movies",
+            "{{movieId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reviews - Get By Movie",
+      "id": "46b8f493-5d60-44de-a343-66d1082532de",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/reviews/movie/{{movieId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reviews",
+            "movie",
+            "{{movieId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reviews - Create",
+      "id": "83b48b1b-db5f-4eae-a329-232c1b0aa005",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"movie_id\": \"{{movieId}}\",\n  \"rating\": 5,\n  \"comment\": \"Amazing movie, must watch!\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/reviews",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reviews"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reviews - Update",
+      "id": "f7c1627f-e2dc-4163-a6f4-f36f777fdb8e",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"rating\": 4,\n  \"comment\": \"Updated review comment\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/reviews/{{reviewId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reviews",
+            "{{reviewId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Reviews - Delete",
+      "id": "42c248ac-a933-4616-bda2-45c9e43b6cdc",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/reviews/{{reviewId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "reviews",
+            "{{reviewId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "New Request",
+      "id": "93a5e640-e767-490d-89ea-37b36d71498b",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "id": "542f04f3-e115-43fd-b058-ac817f087775",
+      "key": "baseUrl",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "id": "b183613e-f0bd-4e85-9522-cdc0fbe1090f",
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

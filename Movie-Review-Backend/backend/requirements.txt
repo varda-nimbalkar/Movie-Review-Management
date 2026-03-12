@@ -1,0 +1,30 @@
+# FastAPI Framework - Modern web framework for building APIs
+fastapi==0.109.0
+
+# Uvicorn - ASGI server to run FastAPI
+uvicorn[standard]==0.27.0
+
+# Pydantic - Data validation using Python type hints
+pydantic==2.5.3
+pydantic[email]==2.5.3  # Email validation support
+pydantic-settings==2.1.0  # Settings management from .env files
+
+# Beanie ODM - MongoDB Object-Document Mapper (ORM for MongoDB)
+beanie==2.0.1
+
+# Motor - Async MongoDB driver (Beanie dependency)
+motor==3.3.2
+
+# Password Hashing - Bcrypt for secure password hashing
+passlib[bcrypt]==1.7.4
+bcrypt==4.0.1  # Fixed version for passlib compatibility
+
+# JWT Token Handling - For creating and verifying JWT tokens
+python-jose[cryptography]==3.3.0
+python-multipart==0.0.6
+
+# Python Environment Variables - Load .env files
+python-dotenv==1.0.0
+
+# Type Hints for Python < 3.9
+typing-extensions==4.9.0

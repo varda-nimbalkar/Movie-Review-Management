@@ -1,0 +1,53 @@
+/* RatingStars.css */
+
+/* Container */
+.rating-stars {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+/* Size variants */
+.rating-stars-sm {
+  font-size: 0.875rem; /* 14px */
+}
+
+.rating-stars-md {
+  font-size: 1.25rem; /* 20px */
+}
+
+.rating-stars-lg {
+  font-size: 1.875rem; /* 30px */
+}
+
+/* Individual star */
+.rating-star {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+/* Interactive stars */
+.rating-star-interactive {
+  cursor: pointer;
+}
+
+.rating-star-interactive:hover {
+  transform: scale(1.1);
+}
+
+/* Filled star */
+.rating-star-filled {
+  color: #fbbf24; /* Yellow */
+}
+
+/* Empty star */
+.rating-star-empty {
+  color: #d1d5db; /* Light gray */
+}
+
+/* Rating label */
+.rating-stars-label {
+  margin-left: 0.5rem;
+  font-size: 0.875rem;
+  color: #6b7280;
+}

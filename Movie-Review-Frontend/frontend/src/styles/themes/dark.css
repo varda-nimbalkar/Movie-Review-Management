@@ -1,0 +1,31 @@
+/**
+ * Dark Theme
+ * CSS variables for dark mode (default)
+ */
+
+[data-theme='dark'] {
+  /* Primary Colors */
+  --color-primary: #e50914;
+  --color-primary-dark: #b20710;
+  --color-primary-light: #ff1a24;
+
+  /* Background Colors */
+  --color-background: #141414;
+  --color-background-light: #1f1f1f;
+  --color-background-lighter: #2a2a2a;
+
+  /* Text Colors */
+  --color-text: #ffffff;
+  --color-text-secondary: #a0a0a0;
+  --color-text-muted: #737373;
+
+  /* Border Colors */
+  --color-border: #333333;
+  --color-border-light: #404040;
+
+  /* Status Colors */
+  --color-success: #46d369;
+  --color-error: #e50914;
+  --color-warning: #ffa00a;
+  --color-info: #00a8e1;
+}

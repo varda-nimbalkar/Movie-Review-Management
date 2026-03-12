@@ -1,0 +1,376 @@
+﻿{
+    "openapi":  "3.1.0",
+    "info":  {
+                 "title":  "Movie Review API",
+                 "description":  "\n    ## Movie Review Management System - Backend API\n    \n    A comprehensive RESTful API for managing movies and user reviews.\n    \n    ### Features:\n    \n    **Authentication (Person 1):**\n    - User registration with email/password\n    - Login with JWT tokens\n    - Secure password hashing (bcrypt)\n    - Token-based authentication\n    \n    **Movies (Person 2 \u0026 3):**\n    - Create, read, update, delete movies (Admin only)\n    - List movies with pagination\n    - Search and filter movies\n    - Movie details with reviews\n    \n    **Reviews (Person 4):**\n    - Create reviews with ratings (1-5 stars)\n    - Edit/delete own reviews\n    - View reviews by movie\n    - Average rating calculation\n    \n    ### Security:\n    - HTTPS only in production\n    - Passwords hashed with bcrypt\n    - JWT tokens for authentication\n    - CORS configured for frontend\n    - Input validation with Pydantic\n    \n    ### Tech Stack:\n    - **Framework:** FastAPI (Python)\n    - **Database:** MongoDB Atlas\n    - **Auth:** JWT (JSON Web Tokens)\n    - **Password:** Bcrypt hashing\n    - **Validation:** Pydantic v2\n    ",
+                 "version":  "1.0.0"
+             },
+    "paths":  {
+                  "/auth/register":  {
+                                         "post":  {
+                                                      "tags":  [
+                                                                   "Authentication"
+                                                               ],
+                                                      "summary":  "Register New User",
+                                                      "description":  "Register a new user account.\n    \n    **Request Body:**\n    - username: 3-50 characters, unique\n    - email: Valid email format, unique\n    - password: Minimum 8 characters\n    - full_name: Optional, maximum 100 characters\n    \n    **Returns:**\n    - access_token: JWT token (valid for 30 minutes)\n    - token_type: \"bearer\"\n    - user: User profile data (no password!)\n    \n    **Errors:**\n    - 400: Email or username already exists\n    - 422: Validation error (invalid format)\n    \n    **Example:**\n    ```json\n    POST /auth/register\n    {\n        \"username\": \"john_doe\",\n        \"email\": \"john@example.com\",\n        \"password\": \"SecurePass123!\",\n        \"full_name\": \"John Doe\"\n    }\n    ```\n    \n    **Response:**\n    ```json\n    {\n        \"access_token\": \"eyJhbGciOiJIUzI1NiIs...\",\n        \"token_type\": \"bearer\",\n        \"user\": {\n            \"id\": \"507f1f77bcf86cd799439011\",\n            \"username\": \"john_doe\",\n            \"email\": \"john@example.com\",\n            \"full_name\": \"John Doe\",\n            \"is_active\": true,\n            \"is_admin\": false\n        }\n    }\n    ```",
+                                                      "operationId":  "register_auth_register_post",
+                                                      "requestBody":  {
+                                                                          "content":  {
+                                                                                          "application/json":  {
+                                                                                                                   "schema":  {
+                                                                                                                                  "$ref":  "#/components/schemas/UserRegister"
+                                                                                                                              }
+                                                                                                               }
+                                                                                      },
+                                                                          "required":  true
+                                                                      },
+                                                      "responses":  {
+                                                                        "201":  {
+                                                                                    "description":  "Successful Response",
+                                                                                    "content":  {
+                                                                                                    "application/json":  {
+                                                                                                                             "schema":  {
+                                                                                                                                            "$ref":  "#/components/schemas/TokenResponse"
+                                                                                                                                        }
+                                                                                                                         }
+                                                                                                }
+                                                                                },
+                                                                        "422":  {
+                                                                                    "description":  "Validation Error",
+                                                                                    "content":  {
+                                                                                                    "application/json":  {
+                                                                                                                             "schema":  {
+                                                                                                                                            "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                        }
+                                                                                                                         }
+                                                                                                }
+                                                                                }
+                                                                    }
+                                                  }
+                                     },
+                  "/auth/login":  {
+                                      "post":  {
+                                                   "tags":  [
+                                                                "Authentication"
+                                                            ],
+                                                   "summary":  "Login User",
+                                                   "description":  "Authenticate user and receive JWT token.\n    \n    **Request Body:**\n    - email: Registered email address\n    - password: User\u0027s password\n    \n    **Returns:**\n    - access_token: JWT token (valid for 30 minutes)\n    - token_type: \"bearer\"\n    - user: User profile data\n    \n    **Errors:**\n    - 401: Invalid email or password\n    - 403: Account disabled\n    - 422: Validation error\n    \n    **Example:**\n    ```json\n    POST /auth/login\n    {\n        \"email\": \"john@example.com\",\n        \"password\": \"SecurePass123!\"\n    }\n    ```\n    \n    **Response:**\n    ```json\n    {\n        \"access_token\": \"eyJhbGciOiJIUzI1NiIs...\",\n        \"token_type\": \"bearer\",\n        \"user\": {\n            \"id\": \"507f1f77bcf86cd799439011\",\n            \"username\": \"john_doe\",\n            \"email\": \"john@example.com\",\n            \"is_active\": true,\n            \"is_admin\": false\n        }\n    }\n    ```\n    \n    **Security:**\n    - Password sent over HTTPS only!\n    - Password verified with bcrypt\n    - Generic error messages (don\u0027t reveal which field is wrong)\n    - JWT token expires in 30 minutes\n    - No password in response!",
+                                                   "operationId":  "login_auth_login_post",
+                                                   "requestBody":  {
+                                                                       "content":  {
+                                                                                       "application/json":  {
+                                                                                                                "schema":  {
+                                                                                                                               "$ref":  "#/components/schemas/UserLogin"
+                                                                                                                           }
+                                                                                                            }
+                                                                                   },
+                                                                       "required":  true
+                                                                   },
+                                                   "responses":  {
+                                                                     "200":  {
+                                                                                 "description":  "Successful Response",
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/TokenResponse"
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                             }
+                                                                             },
+                                                                     "422":  {
+                                                                                 "description":  "Validation Error",
+                                                                                 "content":  {
+                                                                                                 "application/json":  {
+                                                                                                                          "schema":  {
+                                                                                                                                         "$ref":  "#/components/schemas/HTTPValidationError"
+                                                                                                                                     }
+                                                                                                                      }
+                                                                                             }
+                                                                             }
+                                                                 }
+                                               }
+                                  },
+                  "/":  {
+                            "get":  {
+                                        "tags":  [
+                                                     "Root"
+                                                 ],
+                                        "summary":  "API Root",
+                                        "description":  "Welcome endpoint with API information",
+                                        "operationId":  "root__get",
+                                        "responses":  {
+                                                          "200":  {
+                                                                      "description":  "Successful Response",
+                                                                      "content":  {
+                                                                                      "application/json":  {
+                                                                                                               "schema":  {
+
+                                                                                                                          }
+                                                                                                           }
+                                                                                  }
+                                                                  }
+                                                      }
+                                    }
+                        },
+                  "/health":  {
+                                  "get":  {
+                                              "tags":  [
+                                                           "Root"
+                                                       ],
+                                              "summary":  "Health Check",
+                                              "description":  "Check if API is running and database is connected",
+                                              "operationId":  "health_check_health_get",
+                                              "responses":  {
+                                                                "200":  {
+                                                                            "description":  "Successful Response",
+                                                                            "content":  {
+                                                                                            "application/json":  {
+                                                                                                                     "schema":  {
+
+                                                                                                                                }
+                                                                                                                 }
+                                                                                        }
+                                                                        }
+                                                            }
+                                          }
+                              }
+              },
+    "components":  {
+                       "schemas":  {
+                                       "HTTPValidationError":  {
+                                                                   "properties":  {
+                                                                                      "detail":  {
+                                                                                                     "items":  {
+                                                                                                                   "$ref":  "#/components/schemas/ValidationError"
+                                                                                                               },
+                                                                                                     "type":  "array",
+                                                                                                     "title":  "Detail"
+                                                                                                 }
+                                                                                  },
+                                                                   "type":  "object",
+                                                                   "title":  "HTTPValidationError"
+                                                               },
+                                       "TokenResponse":  {
+                                                             "properties":  {
+                                                                                "access_token":  {
+                                                                                                     "type":  "string",
+                                                                                                     "title":  "Access Token"
+                                                                                                 },
+                                                                                "token_type":  {
+                                                                                                   "type":  "string",
+                                                                                                   "title":  "Token Type",
+                                                                                                   "default":  "bearer"
+                                                                                               },
+                                                                                "user":  {
+                                                                                             "$ref":  "#/components/schemas/UserResponse"
+                                                                                         }
+                                                                            },
+                                                             "type":  "object",
+                                                             "required":  [
+                                                                              "access_token",
+                                                                              "user"
+                                                                          ],
+                                                             "title":  "TokenResponse",
+                                                             "description":  "JWT Token Response Schema\n\nAfter successful login, we send back a JWT token.\n\nFields:\n- access_token: The JWT token string\n- token_type: Always \"bearer\" (OAuth 2.0 standard)\n- user: Basic user info\n\nHow it works:\n1. User logs in with email/password\n2. We verify credentials\n3. We generate a JWT token containing user info\n4. Client stores this token\n5. Client sends token with every future request\n6. We verify token to authenticate requests",
+                                                             "example":  {
+                                                                             "access_token":  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+                                                                             "token_type":  "bearer",
+                                                                             "user":  {
+                                                                                          "email":  "john@example.com",
+                                                                                          "id":  "507f1f77bcf86cd799439011",
+                                                                                          "is_active":  true,
+                                                                                          "is_admin":  false,
+                                                                                          "username":  "john_doe"
+                                                                                      }
+                                                                         }
+                                                         },
+                                       "UserLogin":  {
+                                                         "properties":  {
+                                                                            "email":  {
+                                                                                          "type":  "string",
+                                                                                          "format":  "email",
+                                                                                          "title":  "Email"
+                                                                                      },
+                                                                            "password":  {
+                                                                                             "type":  "string",
+                                                                                             "title":  "Password"
+                                                                                         }
+                                                                        },
+                                                         "type":  "object",
+                                                         "required":  [
+                                                                          "email",
+                                                                          "password"
+                                                                      ],
+                                                         "title":  "UserLogin",
+                                                         "description":  "Login Request Schema\n\nWhen a user logs in, they send their credentials.\n\nFields:\n- email: User\u0027s email\n- password: User\u0027s password (plain text, will be hashed for comparison)\n\nNote: We could use username OR email for login, but email is more common",
+                                                         "example":  {
+                                                                         "email":  "john@example.com",
+                                                                         "password":  "SecurePass123!"
+                                                                     }
+                                                     },
+                                       "UserRegister":  {
+                                                            "properties":  {
+                                                                               "username":  {
+                                                                                                "type":  "string",
+                                                                                                "maxLength":  50,
+                                                                                                "minLength":  3,
+                                                                                                "title":  "Username"
+                                                                                            },
+                                                                               "email":  {
+                                                                                             "type":  "string",
+                                                                                             "format":  "email",
+                                                                                             "title":  "Email"
+                                                                                         },
+                                                                               "password":  {
+                                                                                                "type":  "string",
+                                                                                                "minLength":  8,
+                                                                                                "title":  "Password"
+                                                                                            },
+                                                                               "full_name":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "string",
+                                                                                                                   "maxLength":  100
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Full Name"
+                                                                                             }
+                                                                           },
+                                                            "type":  "object",
+                                                            "required":  [
+                                                                             "username",
+                                                                             "email",
+                                                                             "password"
+                                                                         ],
+                                                            "title":  "UserRegister",
+                                                            "description":  "Registration Request Schema\n\nWhen a new user registers, they send this data to the API.\n\nFields:\n- username: Their chosen username (3-50 characters)\n- email: Their email address (must be valid email format)\n- password: Their chosen password (min 8 characters for security)\n- full_name: Optional full name\n\nWhy these validations?\n- min_length ensures data quality\n- EmailStr prevents invalid emails\n- Strong password requirement improves security",
+                                                            "example":  {
+                                                                            "email":  "john@example.com",
+                                                                            "full_name":  "John Doe",
+                                                                            "password":  "SecurePass123!",
+                                                                            "username":  "john_doe"
+                                                                        }
+                                                        },
+                                       "UserResponse":  {
+                                                            "properties":  {
+                                                                               "id":  {
+                                                                                          "type":  "string",
+                                                                                          "title":  "Id"
+                                                                                      },
+                                                                               "username":  {
+                                                                                                "type":  "string",
+                                                                                                "title":  "Username"
+                                                                                            },
+                                                                               "email":  {
+                                                                                             "type":  "string",
+                                                                                             "format":  "email",
+                                                                                             "title":  "Email"
+                                                                                         },
+                                                                               "full_name":  {
+                                                                                                 "anyOf":  [
+                                                                                                               {
+                                                                                                                   "type":  "string"
+                                                                                                               },
+                                                                                                               {
+                                                                                                                   "type":  "null"
+                                                                                                               }
+                                                                                                           ],
+                                                                                                 "title":  "Full Name"
+                                                                                             },
+                                                                               "profile_image":  {
+                                                                                                     "anyOf":  [
+                                                                                                                   {
+                                                                                                                       "type":  "string"
+                                                                                                                   },
+                                                                                                                   {
+                                                                                                                       "type":  "null"
+                                                                                                                   }
+                                                                                                               ],
+                                                                                                     "title":  "Profile Image"
+                                                                                                 },
+                                                                               "is_active":  {
+                                                                                                 "type":  "boolean",
+                                                                                                 "title":  "Is Active"
+                                                                                             },
+                                                                               "is_admin":  {
+                                                                                                "type":  "boolean",
+                                                                                                "title":  "Is Admin"
+                                                                                            },
+                                                                               "created_at":  {
+                                                                                                  "type":  "string",
+                                                                                                  "format":  "date-time",
+                                                                                                  "title":  "Created At"
+                                                                                              },
+                                                                               "updated_at":  {
+                                                                                                  "anyOf":  [
+                                                                                                                {
+                                                                                                                    "type":  "string",
+                                                                                                                    "format":  "date-time"
+                                                                                                                },
+                                                                                                                {
+                                                                                                                    "type":  "null"
+                                                                                                                }
+                                                                                                            ],
+                                                                                                  "title":  "Updated At"
+                                                                                              }
+                                                                           },
+                                                            "type":  "object",
+                                                            "required":  [
+                                                                             "id",
+                                                                             "username",
+                                                                             "email",
+                                                                             "is_active",
+                                                                             "is_admin",
+                                                                             "created_at"
+                                                                         ],
+                                                            "title":  "UserResponse",
+                                                            "description":  "User Response Schema\n\nThis is what we send BACK to the client after successful operations.\n\nImportant Security Note:\n- NO PASSWORD FIELD! We NEVER send passwords to clients\n- Even hashed passwords shouldn\u0027t be exposed\n\nFields include all user info except password.",
+                                                            "example":  {
+                                                                            "created_at":  "2024-01-27T10:30:00",
+                                                                            "email":  "john@example.com",
+                                                                            "full_name":  "John Doe",
+                                                                            "id":  "507f1f77bcf86cd799439011",
+                                                                            "is_active":  true,
+                                                                            "is_admin":  false,
+                                                                            "username":  "john_doe"
+                                                                        }
+                                                        },
+                                       "ValidationError":  {
+                                                               "properties":  {
+                                                                                  "loc":  {
+                                                                                              "items":  {
+                                                                                                            "anyOf":  [
+                                                                                                                          {
+                                                                                                                              "type":  "string"
+                                                                                                                          },
+                                                                                                                          {
+                                                                                                                              "type":  "integer"
+                                                                                                                          }
+                                                                                                                      ]
+                                                                                                        },
+                                                                                              "type":  "array",
+                                                                                              "title":  "Location"
+                                                                                          },
+                                                                                  "msg":  {
+                                                                                              "type":  "string",
+                                                                                              "title":  "Message"
+                                                                                          },
+                                                                                  "type":  {
+                                                                                               "type":  "string",
+                                                                                               "title":  "Error Type"
+                                                                                           }
+                                                                              },
+                                                               "type":  "object",
+                                                               "required":  [
+                                                                                "loc",
+                                                                                "msg",
+                                                                                "type"
+                                                                            ],
+                                                               "title":  "ValidationError"
+                                                           }
+                                   }
+                   }
+}
